@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Farmer Chatbot</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background-image:url('/static/images/bg.jpg');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.5);
+z-index:-1;
+}
+
+.container{
+width:750px;
+margin:40px auto;
+background:rgba(255,255,255,0.95);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1{
+color:#2e7d32;
+text-align:center;
+margin-bottom:25px;
+}
+
+.chat-area{
+background:#f1f8e9;
+padding:25px;
+border-radius:15px;
+min-height:250px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.user{
+background:#bbdefb;
+padding:15px;
+border-radius:10px;
+margin-top:15px;
+font-weight:bold;
+}
+
+.bot{
+background:#c8e6c9;
+padding:15px;
+border-radius:10px;
+margin-top:15px;
+font-weight:bold;
+}
+
+form{
+margin-top:25px;
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+input{
+width:70%;
+padding:14px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:16px;
+}
+
+button{
+padding:14px 22px;
+border:none;
+border-radius:10px;
+background:#2e7d32;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1b5e20;
+transform:scale(1.05);
+}
+
+.back-btn{
+text-align:center;
+margin-top:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🤖 AI Farmer Assistant</h1>
+
+<div class="chat-area">
+
+{% if user_message %}
+
+<div class="user">
+👨 Farmer: {{ user_message }}
+</div>
+
+<div class="bot">
+🤖 AI: {{ bot_reply }}
+</div>
+
+{% else %}
+
+<div class="bot">
+🌱 Welcome Farmer! Ask me about:
+<br><br>
+✔ Crops  
+✔ Fertilizers  
+✔ Weather  
+✔ Yield  
+✔ Diseases  
+</div>
+
+{% endif %}
+
+</div>
+
+<form method="POST">
+
+<input type="text"
+name="message"
+placeholder="Ask your farming question..."
+required>
+
+<button type="submit">Ask AI</button>
+
+</form>
+
+<div class="back-btn">
+
+<a href="/result">
+<button>⬅ Back Dashboard</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>

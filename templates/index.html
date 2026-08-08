@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crop Yield Prediction</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background-image:url("{{ url_for('static', filename='images/farm.jpg') }}");
+background-size:cover;
+background-position:center;
+}
+
+.container{
+background:rgba(255,255,255,0.9);
+width:700px;
+margin:40px auto;
+padding:30px;
+border-radius:10px;
+text-align:center;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+input{
+padding:10px;
+}
+
+button{
+padding:12px;
+background:green;
+color:white;
+border:none;
+cursor:pointer;
+margin-top:10px;
+}
+
+.result{
+font-size:22px;
+color:green;
+margin-top:20px;
+}
+
+.chart-box{
+width:400px;
+margin:auto;
+}
+
+table{
+width:100%;
+margin-top:20px;
+background:white;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid gray;
+padding:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌾 Crop Yield Prediction</h1>
+
+<form action="/predict" method="POST">
+
+<div class="form-grid">
+
+<input type="number" step="any" name="N" placeholder="Nitrogen" required>
+<input type="number" step="any" name="P" placeholder="Phosphorus" required>
+
+<input type="number" step="any" name="K" placeholder="Potassium" required>
+<input type="number" step="any" name="temperature" placeholder="Temperature" required>
+
+<input type="number" step="any" name="humidity" placeholder="Humidity" required>
+<input type="number" step="any" name="ph" placeholder="pH value" required>
+
+<input type="number" step="any" name="rainfall" placeholder="Rainfall" required>
+
+</div>
+
+<button type="submit">Predict Yield</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+Predicted Yield : {{ prediction }}
+</div>
+
+<!-- Automatic Crop Image -->
+
+{% if rainfall|float > 200 %}
+<img src="{{ url_for('static', filename='images/rice.jpg') }}" width="350">
+
+{% elif temperature|float > 30 %}
+<img src="{{ url_for('static', filename='images/cotton.jpg') }}" width="350">
+
+{% elif humidity|float > 70 %}
+<img src="{{ url_for('static', filename='images/maize.jpg') }}" width="350">
+
+{% elif ph|float > 6 %}
+<img src="{{ url_for('static', filename='images/wheat.jpg') }}" width="350">
+
+{% else %}
+<img src="{{ url_for('static', filename='images/sugarcane.jpg') }}" width="350">
+
+{% endif %}
+
+<div class="chart-box">
+<canvas id="yieldChart"></canvas>
+</div>
+
+<script>
+
+var ctx = document.getElementById("yieldChart");
+
+new Chart(ctx,{
+type:'bar',
+data:{
+labels:['Predicted Yield'],
+datasets:[{
+label:'Yield',
+data:[parseFloat("{{ prediction }}")]
+}]
+},
+options:{
+scales:{
+y:{beginAtZero:true}
+}
+}
+});
+
+</script>
+
+<div>
+<b>Soil Health:</b> {{ soil }}
+</div>
+
+<div>
+<b>Recommended Fertilizer:</b> {{ fertilizer }}
+</div>
+
+<div>
+<b>Farmer Tip:</b> {{ tip }}
+</div>
+
+{% endif %}
+
+<h2>Prediction History</h2>
+
+<table>
+
+<tr>
+<th>N</th>
+<th>P</th>
+<th>K</th>
+<th>Yield</th>
+</tr>
+
+{% for h in history %}
+
+<tr>
+<td>{{ h.N }}</td>
+<td>{{ h.P }}</td>
+<td>{{ h.K }}</td>
+<td>{{ h.Yield }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

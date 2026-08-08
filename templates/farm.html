@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Farm Crops</title>
+
+<style>
+
+body{
+text-align:center;
+font-family:Arial;
+background-color:#e8f5e9;
+}
+
+img{
+width:500px;
+height:350px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+margin-top:50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Farm Crop Image</h1>
+
+<img src="{{ url_for('static', filename='images/' + image) }}">
+
+</body>
+</html>

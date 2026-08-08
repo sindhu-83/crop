@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather Dashboard</title>
+
+<style>
+
+/* 🌄 BACKGROUND */
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background-image: url("/static/images/bg.jpg");
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+}
+
+/* 🌑 OVERLAY */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background: rgba(0,0,0,0.5);
+z-index:-1;
+}
+
+/* 📦 CONTAINER */
+.container{
+width:800px;
+margin:40px auto;
+background: rgba(255,255,255,0.95);
+padding:30px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+text-align:center;
+}
+
+/* HEADER */
+h1{
+color:#2e7d32;
+}
+
+/* INPUT */
+input{
+padding:10px;
+width:200px;
+border-radius:8px;
+border:1px solid #ccc;
+margin:10px;
+}
+
+/* BUTTON */
+button{
+padding:10px 18px;
+border:none;
+border-radius:8px;
+background:#2e7d32;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+/* WEATHER CARDS */
+.cards{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.card{
+background:#e8f5e9;
+padding:15px;
+border-radius:10px;
+width:150px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+/* SUGGESTION BOX */
+#suggestion{
+margin-top:20px;
+padding:15px;
+background:#f1f8e9;
+border-radius:10px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌦️ Weather Dashboard</h1>
+
+<!-- INPUT -->
+<input type="text" id="city" placeholder="Enter City">
+<button onclick="getWeather()">Check Weather</button>
+
+<!-- WEATHER DISPLAY -->
+<div class="cards" id="weatherCards" style="display:none;">
+
+<div class="card">
+<h3>🌡️ Temp</h3>
+<p id="temp"></p>
+</div>
+
+<div class="card">
+<h3>💧 Humidity</h3>
+<p id="humidity"></p>
+</div>
+
+<div class="card">
+<h3>🌧️ Rainfall</h3>
+<p id="rain"></p>
+</div>
+
+<div class="card">
+<h3>🌬️ Wind</h3>
+<p id="wind"></p>
+</div>
+
+</div>
+
+<!-- FARMING SUGGESTION -->
+<div id="suggestion">
+Enter city to get weather insights 🌾
+</div>
+
+<br>
+
+<a href="/result"><button>⬅ Back</button></a>
+<a href="/logout"><button>Logout</button></a>
+
+</div>
+
+<script>
+
+// 🔹 Generate consistent values based on city
+function generateWeather(city){
+
+let code = 0;
+
+// convert city name to number
+for(let i=0; i<city.length; i++){
+    code += city.charCodeAt(i);
+}
+
+// generate values (same city → same output)
+let temp = (code % 15) + 20;
+let humidity = (code % 50) + 40;
+let rain = code % 20;
+let wind = code % 15;
+
+return {temp, humidity, rain, wind};
+}
+
+
+// 🔹 MAIN FUNCTION
+function getWeather(){
+
+let city = document.getElementById("city").value.trim();
+
+if(city === ""){
+alert("Enter city name");
+return;
+}
+
+let data = generateWeather(city);
+
+// DISPLAY VALUES
+document.getElementById("weatherCards").style.display="flex";
+
+document.getElementById("temp").innerHTML = data.temp + " °C";
+document.getElementById("humidity").innerHTML = data.humidity + " %";
+document.getElementById("rain").innerHTML = data.rain + " mm";
+document.getElementById("wind").innerHTML = data.wind + " km/h";
+
+// 🔹 SMART SUGGESTION BASED ON VALUES
+let tip = "";
+
+// priority logic
+if(data.rain > 15){
+tip = "🌧️ Heavy rainfall: Avoid irrigation & ensure drainage.";
+}
+else if(data.temp > 32){
+tip = "🔥 High temperature: Increase irrigation frequency.";
+}
+else if(data.humidity > 75){
+tip = "💧 High humidity: Risk of fungal diseases. Use protection.";
+}
+else if(data.wind > 10){
+tip = "🌬️ High wind: Protect crops from damage.";
+}
+else{
+tip = "🌱 Ideal weather conditions for crop growth.";
+}
+
+// DISPLAY
+document.getElementById("suggestion").innerHTML =
+"📍 City: " + city.toUpperCase() + "<br>" +
+"🌡 Temp: " + data.temp + " °C<br>" +
+"💧 Humidity: " + data.humidity + "%<br>" +
+"🌧 Rainfall: " + data.rain + " mm<br>" +
+"🌬 Wind: " + data.wind + " km/h<br><br>" +
+"💡 Suggestion: " + tip;
+
+}
+
+</script>
+
+</body>
+</html>
